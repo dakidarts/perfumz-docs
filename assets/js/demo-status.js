@@ -30,6 +30,22 @@
     return banner;
   }
 
+  // Only ask the app for its demo state when this page is served by the app.
+  // On a standalone documentation host (Cloudflare Pages) there is no
+  // /demo/status/ endpoint, and an unconditional fetch would log a 404.
+  var origin = (document.body && document.body.getAttribute('data-app-origin')) || '';
+  var host = location.hostname;
+  var local = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  var sameApp = false;
+  if (origin) {
+    try {
+      sameApp = new URL(origin, location.href).origin === location.origin;
+    } catch (error) {
+      sameApp = false;
+    }
+  }
+  if (!sameApp && !local) return;
+
   fetch('/demo/status/', { headers: { Accept: 'application/json' } })
     .then(function (response) {
       if (!response.ok) return null;
