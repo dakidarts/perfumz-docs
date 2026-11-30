@@ -283,7 +283,7 @@ window.DOCS_SEARCH = [
     "page": "Configuration and secrets",
     "path": "getting-started/configuration.html",
     "anchor": "database-backed-settings",
-    "description": "Storefront copy, logo URLs, currency, tax, free-shipping threshold, low-stock threshold, order prefix, payment provider, cookie consent, SEO defaults, social links and feature flags live in SiteSettings . Edit them at /dashboard/settings/ . Theme colours, logo…",
+    "description": "Storefront copy, logo URLs, currency, tax, free-shipping threshold, low-stock threshold, order prefix, payment provider, cookie consent, SEO defaults, social links and feature flags live in SiteSettings . Edit them at /dashboard/settings/ . Theme colours and t…",
     "keywords": "configuration env settings secrets database email payments affiliate theme settings production Database-backed settings",
     "featured": false
   },
