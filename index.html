@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Perfumz is a complete Django 5 fragrance storefront, account area, staff console and visual Content Studio. Rebrand from Settings, install from one command, and sell a store that looks custom-made.">
+  <title>Perfumz — Django storefront and commerce platform · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/documentation.css">
+  <link rel="icon" href="assets/img/brand/favicon.png" type="image/png">
+  <script src="assets/js/search-index.js"></script>
+  <script src="assets/js/documentation.js" defer></script>
+  <script src="assets/js/demo-status.js" defer></script>
+</head>
+<body class="landing" data-root="">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a class="is-active" aria-current="page" href="index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="getting-started/installation.html">Installation</a><a href="getting-started/configuration.html">Configuration</a><a href="getting-started/server-setup.html">Server setup</a><a href="getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="operations/dashboard.html">Admin &amp; dashboard</a><a href="operations/storefront.html">Content Studio</a><a href="operations/catalog.html">Catalog &amp; inventory</a><a href="operations/orders.html">Orders &amp; commerce</a><a href="operations/content.html">CMS &amp; journal</a><a href="operations/media.html">Media library</a><a href="operations/marketing.html">Marketing &amp; email</a><a href="operations/banners.html">Banners &amp; announcements</a><a href="operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="operations/affiliates.html">Affiliates</a><a href="operations/localization.html">Languages &amp; RTL</a><a href="operations/security.html">Security &amp; 2FA</a><a href="operations/analytics.html">Analytics &amp; reports</a><a href="operations/support.html">Support &amp; chat</a><a href="operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="integrations/index.html">Integration index</a><a href="integrations/database-storage.html">Database &amp; storage</a><a href="integrations/email.html">Email &amp; newsletter</a><a href="integrations/payments.html">Payments</a><a href="integrations/authentication.html">Authentication &amp; social</a><a href="integrations/ai.html">AI &amp; automation</a><a href="integrations/api-webhooks.html">API &amp; webhooks</a><a href="integrations/pwa-push.html">PWA &amp; push</a><a href="integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="reference/environment.html">Environment variables</a><a href="reference/commands.html">Commands &amp; timers</a><a href="reference/backup-restore.html">Backup &amp; restore</a><a href="reference/security.html">Hardening checklist</a><a href="reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article home-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Docs</a><span>Start here</span><span>Perfumz — Django storefront and commerce platform</span></nav>
+        <p class="page-kicker">Django commerce template · 2026 edition</p>
+        <h1>Perfumz — Django storefront and commerce platform</h1>
+        <p class="lede">A complete Django 5 storefront, customer account area, staff console and visual Content Studio for modern fragrance houses. Rebrand from Settings, install from one command, and ship a store that feels made for you.</p>
+        <div class="page-meta"><span class="meta-pill">Django 5.2</span><span class="meta-pill">Source included</span><span class="meta-pill">Five fragrances</span><span class="meta-pill">Canada demo</span></div>
+        
+        
+<div class="home-actions">
+  <a class="button primary" href="getting-started/installation.html">Install in minutes</a>
+  <a class="button" href="#inside">See the screens</a>
+  <a class="button" href="#pricing">Pricing</a>
+</div>
+
+<h2 id="screens">A storefront that looks considered</h2>
+<figure class="figure"><a href="assets/img/screens/home-desktop.png"><img src="assets/img/screens/home-desktop.png" alt="Perfumz desktop storefront home page with the five-bottle hero and editorial sections" loading="lazy"></a><figcaption><span>Home - the live Perfumz demo, captured from the running Django application.</span><span>Storefront</span></figcaption></figure>
+<p>The public experience is built around a warm ivory, ink and gold system: editorial heroes, a live product catalogue, notes, collections, reviews, journal stories and a concierge. None of it is a static mockup; every screen is rendered by the same templates that ship in the source.</p>
+
+<h2 id="everything">Everything in one codebase</h2>
+
+<div class="grid-cards three">
+  <a class="card-link" href="operations/storefront.html"><span class="card-kicker">Storefront</span><strong>Shop, product pages, collections</strong><span>Live filters, quick add, wishlist, comparisons, bundles, currency switching and five-language storefront copy.</span></a>
+  <a class="card-link" href="operations/orders.html"><span class="card-kicker">Commerce</span><strong>Cart to fulfilment</strong><span>Guest and account checkout, discounts, shipping zones, Stripe, Flutterwave, PayPal, CinetPay, gift cards and invoices.</span></a>
+  <a class="card-link" href="operations/storefront.html"><span class="card-kicker">Content Studio</span><strong>Visual page editing</strong><span>Drag-sort sections, edit the inspector, preview desktop/tablet/mobile, publish revisions and restore history.</span></a>
+  <a class="card-link" href="operations/dashboard.html"><span class="card-kicker">Operations</span><strong>Staff console</strong><span>Orders, customers, catalog, inventory, media, marketing, support, reports, team roles and audit logs.</span></a>
+  <a class="card-link" href="operations/marketing.html"><span class="card-kicker">Growth</span><strong>Email, loyalty and affiliates</strong><span>Campaigns, automations, a section-based Email Studio, loyalty rewards, social publishing and partner links.</span></a>
+  <a class="card-link" href="reference/commands.html"><span class="card-kicker">Setup</span><strong>Installer and docs</strong><span>First-run CLI and browser wizard, demo-content controls, environment report and this full operating manual.</span></a>
+</div>
+
+<h2 id="inside">A look inside</h2>
+
+<div class="landing-shots">
+<figure class="figure"><a href="assets/img/screens/shop-desktop.png"><img src="assets/img/screens/shop-desktop.png" alt="Perfumz shop page with product filters and five fragrance cards" loading="lazy"></a><figcaption><span>Shop - live filters, sort, quick add and wishlist.</span><span>Storefront</span></figcaption></figure><figure class="figure"><a href="assets/img/screens/product-desktop.png"><img src="assets/img/screens/product-desktop.png" alt="Perfumz product page for Bergamot Tide with notes, gallery and buy box" loading="lazy"></a><figcaption><span>Product - gallery, notes, sample choice, care cards and reviews.</span><span>Commerce</span></figcaption></figure><figure class="figure"><a href="assets/img/screens/home-mobile.png"><img src="assets/img/screens/home-mobile.png" alt="Perfumz mobile home page at 390 pixels wide" loading="lazy"></a><figcaption><span>Mobile - the same storefront with the mobile menu and tab bar.</span><span>Responsive</span></figcaption></figure>
+</div>
+
+<h2 id="editorial-sections">The editorial system, section by section</h2>
+
+<div class="landing-shots">
+<figure class="figure"><a href="assets/img/screens/section-gallery.png"><img src="assets/img/screens/section-gallery.png" alt="Perfumz In the light gallery rail using collection banner photographs" loading="lazy"></a><figcaption><span>Gallery rail - banner artwork only, no portrait crops.</span><span>Editorial</span></figcaption></figure><figure class="figure"><a href="assets/img/screens/section-note-library.png"><img src="assets/img/screens/section-note-library.png" alt="Perfumz note library with five product tabs and a landscape product image" loading="lazy"></a><figcaption><span>Note library - five fragrances, landscape imagery and the full note pyramid.</span><span>Product story</span></figcaption></figure><figure class="figure"><a href="assets/img/screens/section-cta.png"><img src="assets/img/screens/section-cta.png" alt="Perfumz closing signature banner with a balanced four-product portrait grid" loading="lazy"></a><figcaption><span>Closing banner - four products in a balanced 2 x 2 grid.</span><span>Conversion</span></figcaption></figure><figure class="figure"><a href="assets/img/screens/section-journal.png"><img src="assets/img/screens/section-journal.png" alt="Perfumz journal cards with editorial product landscape covers" loading="lazy"></a><figcaption><span>Journal - editorial cards using landscape covers.</span><span>Editorial</span></figcaption></figure><figure class="figure"><a href="assets/img/screens/section-testimonials.png"><img src="assets/img/screens/section-testimonials.png" alt="Perfumz testimonial cards with customer quotes and ratings" loading="lazy"></a><figcaption><span>Testimonials - customer voices with product provenance.</span><span>Social proof</span></figcaption></figure>
+</div>
+
+<h2 id="operations">The console behind the counter</h2>
+<figure class="figure"><a href="assets/img/screens/dashboard-desktop.png"><img src="assets/img/screens/dashboard-desktop.png" alt="Perfumz staff dashboard with revenue KPIs, recent orders and best sellers" loading="lazy"></a><figcaption><span>Dashboard - revenue, orders, stock health, content attention and best sellers.</span><span>Staff console</span></figcaption></figure><p>The console is role-aware. Content editors see pages and media; order managers see orders and fulfilment; the owner sees settings, team and audit. Advanced model administration is available as a fallback, wrapped in the same shell and design system.</p>
+<h2 id="studio">Edit the storefront without code</h2>
+<figure class="figure"><a href="assets/img/screens/studio-desktop.png"><img src="assets/img/screens/studio-desktop.png" alt="Perfumz Content Studio with section stack, live preview and inspector" loading="lazy"></a><figcaption><span>Content Studio - section stack, live preview and inspector in one screen.</span><span>Content Studio</span></figcaption></figure><p>Every section is a schema: the same definition powers the add library, the inspector, the default content and the server renderer. Pages keep a live version and a draft. Publishing creates an immutable revision you can restore.</p>
+<h2 id="pricing">Two ways to buy</h2>
+
+<div class="pricing-grid">
+  
+  <article class="pricing-card is-featured">
+    <span class="pricing-tag">Dakid Arts - licensed source</span>
+    <h3>Dakid Arts edition</h3>
+    <p class="pricing-price">$58<small> USD - regular license</small></p>
+    <p>One production installation, three staging/development activations, 12 months of official updates and six months of support. Activation is verified through LicenseHub; the source package is private.</p>
+    <a class="button primary" href="https://dakidarts.com/shop/perfumz/">Buy on Dakid Arts</a>
+  </article>
+
+  
+  <article class="pricing-card">
+    <span class="pricing-tag">Codester - marketplace regular license</span>
+    <h3>Codester edition</h3>
+    <p class="pricing-price">$80<small> USD - regular license</small></p>
+    <p>The same Perfumz source with the license-verification layer removed. Install offline, rebrand it, and use it for one end product under the Codester regular license.</p>
+    <a class="button" href="https://www.codester.com/">Buy on Codester</a>
+  </article>
+
+</div>
+<p class="tiny-note">Prices shown in USD. The demo storefront uses fictional products, reviews and a Canadian house story so you can replace them with your own brand.</p>
+
+<h2 id="whats-included">What ships in the package</h2>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Included</th></tr></thead><tbody><tr><td>Storefront</td><td>Home, shop, product, collections, journal, about, contact, help, safety, legal, film, custom pages and a concierge.</td></tr><tr><td>Commerce</td><td>Cart, discounts, shipping zones, checkout, five payment paths, gift cards, invoices, wishlist, waitlist and approved reviews.</td></tr><tr><td>Operations</td><td>Orders, products, collections, customers, suppliers, inventory, media, marketing, support, reports, team roles and audit.</td></tr><tr><td>Content Studio</td><td>Section library, inspector, live preview, drafts, revisions, navigation, theme tokens, SEO and responsive preview.</td></tr><tr><td>Installer</td><td>setup_store CLI, browser /setup/ wizard, environment checks, demo-content options and a clean demo-record remover.</td></tr><tr><td>Delivery</td><td>Dakid Arts signed release with LicenseHub activation; Codester archive with the license layer stripped.</td></tr></tbody></table></div>
+<h2 id="start">Start with the manual</h2>
+
+<div class="grid-cards">
+  <a class="card-link" href="getting-started/installation.html"><span class="card-kicker">Set up</span><strong>Local installation</strong><span>Python, database, first-run installer, demo content and verification.</span></a>
+  <a class="card-link" href="getting-started/server-setup.html"><span class="card-kicker">Set up</span><strong>Server setup</strong><span>Ubuntu, PostgreSQL, Gunicorn, systemd, Nginx and Certbot.</span></a>
+  <a class="card-link" href="operations/dashboard.html"><span class="card-kicker">Operate</span><strong>Admin &amp; dashboard</strong><span>Every staff surface, role and operational queue.</span></a>
+  <a class="card-link" href="operations/storefront.html"><span class="card-kicker">Operate</span><strong>Content Studio</strong><span>Sections, theme, navigation, drafts, revisions and preview.</span></a>
+  <a class="card-link" href="integrations/index.html"><span class="card-kicker">Integrate</span><strong>Integrations</strong><span>Payments, email, storage, auth, AI, analytics and webhooks.</span></a>
+  <a class="card-link" href="reference/commands.html"><span class="card-kicker">Reference</span><strong>Commands &amp; timers</strong><span>Installer, seed, maintenance, backup and scheduled jobs.</span></a>
+</div>
+
+<h2 id="what-this-manual-is">What this manual is</h2>
+
+<p>Perfumz is a Django 5.2 commerce, CMS and content platform. The public storefront, staff dashboard, Content Studio, catalog, orders, checkout, affiliates, reviews, media library, email studio, analytics, notifications and five-language interface all run from this release package.</p>
+<p>This manual is the operating counterpart to the code. It explains the supported local path, the production host layout, every external integration, the staff surfaces, and how to recover when something breaks.</p>
+<p>The deployment target is a single Ubuntu VPS. The reference topology uses <strong>Gunicorn on <code>127.0.0.1:8007</code></strong>, PostgreSQL, Nginx terminating TLS, two systemd timers, and either local disk or S3 + CloudFront for static and media files. The application directory used throughout is <code>/srv/perfumz</code>.</p>
+<div class="callout"><p>The documentation site is static HTML. It can be opened from disk, served by Django in development, served by Nginx in production, published with any static host, or read directly from the downloaded release. Search runs entirely in the browser from <code>assets/js/search-index.js</code>.</p></div>
+<h2 id="surfaces">The surfaces you will use</h2>
+<div class="table-wrap"><table><thead><tr><th>Surface</th><th>Default path</th><th>What it is for</th></tr></thead><tbody><tr><td>Public storefront</td><td><code>/</code></td><td>Home, shop, collections, product pages, journal, cart, checkout, legal pages and account flows.</td></tr><tr><td>Staff dashboard</td><td><code>/dashboard/</code></td><td>Operational home for orders, catalog, customers, content, media, marketing, reporting and system controls.</td></tr><tr><td>Content Studio</td><td><code>/dashboard/editor/</code></td><td>Visual page-section editor, theme tokens, navigation, preview, publish and revisions.</td></tr><tr><td>Django admin</td><td><code>/dashboard/manage/</code></td><td>Model-level fallback administration that does not have a dedicated console surface.</td></tr><tr><td>Customer account</td><td><code>/account/</code></td><td>Profile, orders, addresses, wishlist, security, subscriptions, support, rewards and affiliate tools.</td></tr><tr><td>Affiliate programme</td><td><code>/affiliates/</code></td><td>Public partner terms, application flow and programme details.</td></tr><tr><td>Health probes</td><td><code>/health/</code>, <code>/health/live/</code>, <code>/health/ready/</code></td><td>Liveness and readiness, including database and cache checks.</td></tr><tr><td>Documentation</td><td><code>/documentations/</code></td><td>This operations manual.</td></tr></tbody></table></div>
+<h2 id="production-shape">Production shape</h2>
+
+<figure class="figure">
+  <a href="assets/diagrams/architecture.svg"><img src="assets/diagrams/architecture.svg" alt="Perfumz production architecture: Nginx, Gunicorn, PostgreSQL, local static and media files, systemd timers and external providers" loading="lazy"></a>
+  <figcaption><span>One Nginx edge, one Gunicorn WSGI service, PostgreSQL, S3/CloudFront media and one jobs timer.</span><span>Architecture</span></figcaption>
+</figure>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Software</th><th>Binding / path</th><th>Responsibility</th></tr></thead><tbody><tr><td>Edge</td><td>Nginx + Certbot</td><td><code>:80</code>, <code>:443</code></td><td>TLS, gzip, upload caps, rate limits, static/media aliases, documentation and security headers.</td></tr><tr><td>WSGI app</td><td>Gunicorn</td><td><code>127.0.0.1:8007</code></td><td>HTML, JSON endpoints, dashboard, checkout, webhooks and health probes.</td></tr><tr><td>Database</td><td>PostgreSQL</td><td><code>127.0.0.1:5432</code></td><td>System of record for content, accounts, catalog, orders, affiliate and audit records.</td></tr><tr><td>Cache</td><td>LocMem (per worker)</td><td>in-process</td><td>Small rate-limit and readiness checks; sessions remain in the database.</td></tr><tr><td>Jobs</td><td>systemd timer</td><td>every 5 min</td><td>Scheduled email, automations, retries, reminders, waitlist, analytics and social posts. Backups are manual-only.</td></tr><tr><td>Media</td><td>Local disk or S3 + CloudFront</td><td><code>staticfiles/</code>, <code>media/</code></td><td>Public assets served by Nginx or CloudFront; private uploads stay local.</td></tr></tbody></table></div>
+<h2 id="manual-coverage">What this manual covers</h2>
+
+<div class="grid-cards">
+  <a class="card-link" href="getting-started/installation.html"><span class="card-kicker">Set up</span><strong>Local installation</strong><span>Python 3.11–3.14, SQLite or PostgreSQL, virtualenv, migrations, seed content, staff account and verification.</span></a>
+  <a class="card-link" href="getting-started/server-setup.html"><span class="card-kicker">Set up</span><strong>VPS server setup</strong><span>Ubuntu packages, PostgreSQL, Gunicorn, systemd, Nginx, Certbot, timers and post-install checks.</span></a>
+  <a class="card-link" href="operations/storefront.html"><span class="card-kicker">Operate</span><strong>Content Studio</strong><span>Page keys, sections, theme tokens, navigation, preview, publish, revisions, responsive and RTL behaviour.</span></a>
+  <a class="card-link" href="operations/orders.html"><span class="card-kicker">Operate</span><strong>Commerce</strong><span>Cart, checkout, payments, refunds, shipping, gift cards, subscriptions, loyalty, affiliates and reports.</span></a>
+  <a class="card-link" href="operations/marketing.html"><span class="card-kicker">Operate</span><strong>Marketing &amp; email</strong><span>Newsletter, campaigns, automations, the 30-section Email Studio, transactional mail, social and push.</span></a>
+  <a class="card-link" href="operations/affiliates.html"><span class="card-kicker">Operate</span><strong>Affiliates</strong><span>5–8 character branded codes, short links, attribution, commissions, refunds, payouts and partner terms.</span></a>
+  <a class="card-link" href="getting-started/deployment.html"><span class="card-kicker">Set up</span><strong>Release procedure</strong><span>Preflight, dependencies, migrations, static collection, restart, readiness and rollback.</span></a>
+  <a class="card-link" href="reference/backup-restore.html"><span class="card-kicker">Reference</span><strong>Backup &amp; restore</strong><span>Manual S3-only PostgreSQL/media archives, retention, restore drills and recovery.</span></a>
+</div>
+
+<h2 id="conventions">Documentation conventions</h2>
+
+<dl class="kv">
+  <dt><code>$</code> prompts</dt><dd>Commands without a leading user run from the application directory as the application account. Commands beginning with <code>sudo</code> require root privileges.</dd>
+  <dt>Paths</dt><dd>The reference installation path is <code>/srv/perfumz</code>. The virtualenv is <code>.venv</code> inside that directory.</dd>
+  <dt>Ports</dt><dd>Local development uses <code>127.0.0.1:8000</code>. Production Gunicorn uses <code>127.0.0.1:8007</code>.</dd>
+  <dt>Settings modules</dt><dd><code>config.settings</code> for development and tests; <code>config.settings_production</code> for production.</dd>
+  <dt>Secrets</dt><dd>Real values live only in the host <code>.env</code> or the systemd environment. This manual never includes production credentials.</dd>
+</dl>
+
+<h2 id="before-production">Before you touch production</h2>
+
+<ul class="checklist">
+  <li>You have a domain with DNS pointing at the VPS.</li>
+  <li>You can restore the PostgreSQL database from a backup you have tested.</li>
+  <li>You know which payment provider is live and have its webhook signing secret.</li>
+  <li>You have decided whether the optional affiliate short-link host will be used.</li>
+  <li>You have generated a real <code>DJANGO_SECRET_KEY</code> of at least 50 random characters.</li>
+  <li>You can reach the server over SSH with key authentication and sudo.</li>
+  <li>You have read the release and rollback sections before the first deploy.</li>
+</ul>
+
+        <nav class="page-nav" aria-label="Page navigation"><a class="next" href="getting-started/installation.html"><small>Next</small><span>Installation →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

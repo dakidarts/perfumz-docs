@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Set up the Ubuntu VPS for Perfumz: packages, PostgreSQL, systemd, Gunicorn, Nginx, TLS, timers and the reference application path.">
+  <title>VPS server setup · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a class="is-active" aria-current="page" href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Set up</span><span>VPS server setup</span></nav>
+        <p class="page-kicker">Set up · 03</p>
+        <h1>VPS server setup</h1>
+        <p class="lede">The production target is one Ubuntu VPS under <code>/srv/perfumz</code>. This runbook installs the host, database, application service and Nginx edge in the order that keeps the first deploy boring.</p>
+        <div class="page-meta"><span class="meta-pill">Production</span><span class="meta-pill">Ubuntu VPS</span><span class="meta-pill">Gunicorn + Nginx</span><span class="meta-pill">Reviewed November 2026</span></div>
+        
+        <h2 id="prerequisites">Host prerequisites</h2>
+
+<ul>
+  <li>Ubuntu 22.04/24.04 with a non-root <code>perfumz</code> account and key-based SSH.</li>
+  <li>A DNS record for <code>perfumz.com</code> and <code>www</code>. Add the optional short host only if you will use it.</li>
+  <li>At least 2 GB RAM and enough disk for the database, media and backups.</li>
+  <li>Outbound HTTPS for payment, email and social providers.</li>
+</ul>
+<pre><code>sudo apt update
+sudo apt install -y python3 python3-venv python3-dev \
+  postgresql postgresql-client libpq-dev \
+  nginx certbot python3-certbot-nginx curl unzip</code></pre>
+<h2 id="application-path">Upload and extract the purchased release</h2>
+
+<p>Download the release ZIP from the marketplace where you bought Perfumz. There is no repository to clone and no developer checkout to request.</p>
+<pre><code># From your workstation:
+scp perfumz-&lt;edition&gt;-&lt;version&gt;.zip perfumz@&lt;host&gt;:/tmp/
+
+# On the server:
+sudo install -d -o perfumz -g perfumz /srv
+sudo -u perfumz unzip /tmp/perfumz-&lt;edition&gt;-&lt;version&gt;.zip -d /srv
+cd /srv/perfumz
+sudo chown -R perfumz:perfumz /srv/perfumz</code></pre><p>The archive contains a top-level <code>perfumz/</code> directory. The unit files, Nginx aliases and scripts use <code>/srv/perfumz</code> by convention, not by requirement. For a home-directory or shared-VPS install, use the placeholder demo service and Nginx templates and keep the service, aliases, database and port aligned; see <code>deploy/DEMO_DEPLOY.md</code>.</p><div class="callout tip"><p>Keep the original release ZIP and its SHA-256 sidecar. You will use the next ZIP for updates and the previous ZIP for application rollback.</p></div>
+<h2 id="postgresql">PostgreSQL</h2>
+<pre><code>sudo -u postgres psql &lt;&lt;&#x27;SQL&#x27;
+CREATE USER perfumz WITH PASSWORD &#x27;change-me&#x27;;
+CREATE DATABASE perfumz OWNER perfumz;
+ALTER ROLE perfumz SET client_encoding TO &#x27;utf8&#x27;;
+ALTER ROLE perfumz SET default_transaction_isolation TO &#x27;read committed&#x27;;
+ALTER ROLE perfumz SET timezone TO &#x27;UTC&#x27;;
+SQL</code></pre><p>Use a strong password, store it in <code>.env</code>, and keep PostgreSQL bound to loopback or a private network. The production settings use <code>DB_HOST=127.0.0.1</code> by default.</p>
+<h2 id="environment-and-bootstrap">Environment and bootstrap</h2>
+
+<p>Create the production environment from the template and fill in the secret, database password, email credentials and canonical URL:</p>
+<pre><code>bash deploy/prod_setup.sh
+# edit .env, then:
+bash deploy/prod_setup.sh --bootstrap</code></pre><p><code>--bootstrap</code> creates the built-in CMS pages (home, shop, journal, about, contact, help, legal and library routes) without demo products, users or orders. Add <code>--seed</code> only when you explicitly want the demo showroom on a fresh database; change the seeded passwords immediately.</p><div class="callout warning"><p>Do not run <code>--seed</code> against a database with real customers. It creates demo users, products and orders by design. To repair missing pages on an existing storefront, run <code>seed_perfumz --pages-only</code>.</p></div>
+<h2 id="systemd">systemd units</h2>
+<pre><code>sudo cp deploy/perfumz.service \
+        deploy/perfumz-jobs.service deploy/perfumz-jobs.timer \
+        /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now perfumz perfumz-jobs.timer</code></pre><div class="table-wrap"><table><thead><tr><th>Unit</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>perfumz.service</code></td><td>Gunicorn WSGI on <code>127.0.0.1:8007</code>; systemd notify, worker recycling and service hardening.</td></tr><tr><td><code>perfumz-jobs.timer</code></td><td>Runs <code>run_scheduled_jobs</code> every five minutes.</td></tr></tbody></table></div><p>There is no Daphne, Celery or Redis unit. The application is WSGI-only and the scheduled work is handled by the jobs command.</p>
+<h2 id="nginx-and-tls">Nginx and TLS</h2>
+<pre><code>sudo cp deploy/nginx.conf /etc/nginx/sites-available/perfumz.conf
+sudo ln -sfn /etc/nginx/sites-available/perfumz.conf \
+  /etc/nginx/sites-enabled/perfumz.conf
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+sudo certbot --nginx \
+  -d perfumz.com -d www.perfumz.com</code></pre><p>Install <code>deploy/nginx-tls.conf</code> after the certificate exists. Nginx serves <code>/static/</code>, <code>/media/</code> and <code>/documentations/</code> directly and proxies everything else to Gunicorn.</p><div class="callout tip"><p>For the optional short-link host, add its DNS record, set <code>SHORTLINK_DOMAIN</code>, and include it in the certificate. The <code>/i/&lt;code&gt;/</code> form needs no extra DNS.</p></div>
+<h2 id="s3-storage">Optional S3 + CloudFront</h2>
+
+<p>Local media remains the default. To use S3/CloudFront, create the bucket and distribution, set the storage values in <code>.env</code>, then install the credential drop-in and restart the service:</p>
+<pre><code>sudo install -d -m 750 -o root -g perfumz /etc/perfumz
+sudo install -m 640 -o root -g perfumz   deploy/aws-storage.env.example /etc/perfumz/aws-storage.env
+sudo install -d /etc/systemd/system/perfumz.service.d
+sudo install -m 644 deploy/aws-storage.conf   /etc/systemd/system/perfumz.service.d/aws-storage.conf
+sudo systemctl daemon-reload
+sudo systemctl restart perfumz</code></pre><p>Run <code>collectstatic</code> after the restart and verify a public image, the authenticated private-media route and the CDN purge controls in the media library.</p>
+<h2 id="verify-the-host">Verify the host</h2>
+<pre><code>curl -fsS http://127.0.0.1:8007/health/ready/
+curl -fsSI https://perfumz.com/ | head -20
+sudo systemctl status perfumz --no-pager
+systemctl list-timers &#x27;perfumz*&#x27;
+sudo journalctl -u perfumz -n 100 --no-pager</code></pre><p>Readiness must report <code>database: ok</code> and <code>cache: ok</code>. A public response should include HSTS, <code>X-Content-Type-Options</code>, <code>X-Frame-Options: DENY</code> and the secure session cookie after sign-in.</p>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../getting-started/configuration.html"><small>Previous</small><span>← Configuration</span></a><a class="next" href="../getting-started/deployment.html"><small>Next</small><span>Deployment →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

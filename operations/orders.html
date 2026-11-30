@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Run checkout, payments, order fulfilment, refunds, shipping, gift cards, subscriptions, loyalty and affiliate attribution in Perfumz.">
+  <title>Orders and commerce · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a class="is-active" aria-current="page" href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Operate</span><span>Orders and commerce</span></nav>
+        <p class="page-kicker">Operate · 04</p>
+        <h1>Orders and commerce</h1>
+        <p class="lede">Commerce operations span checkout, payment verification, stock reservation, fulfilment, refunds and post-purchase programmes. Every money-moving action keeps a provider reference and an audit trail.</p>
+        <div class="page-meta"><span class="meta-pill">Operate</span><span class="meta-pill">Commerce</span><span class="meta-pill">Payments</span><span class="meta-pill">Reviewed November 2026</span></div>
+        <figure class="figure"><a href="../assets/img/screens/orders-desktop.png"><img src="../assets/img/screens/orders-desktop.png" alt="The Perfumz order list in the staff console" loading="lazy"></a><figcaption><span>Order list</span><span>Commerce</span></figcaption></figure>
+        <h2 id="checkout">Checkout availability</h2>
+
+<p>Checkout is available when a payment provider is configured and the cart is valid. Cash on delivery can be enabled without a card provider. Stripe, Flutterwave and PayPal each require their own keys and webhook secret.</p>
+<p>The checkout records the order before calling the provider, then reconciles payment status from the signed webhook or the provider return. Payment status and fulfilment status are separate: an order can be paid but not shipped, or shipped after a manual payment.</p>
+<div class="table-wrap"><table><thead><tr><th>Provider</th><th>Webhook path</th><th>Verification</th></tr></thead><tbody><tr><td>Stripe Checkout</td><td><code>/payments/stripe/webhook/</code></td><td>Signed Stripe event.</td></tr><tr><td>Flutterwave v4</td><td><code>/payments/flutterwave/webhook/</code></td><td>Signature/secret hash and provider re-query.</td></tr><tr><td>PayPal</td><td><code>/payments/paypal/webhook/</code></td><td>Signed webhook and server-side capture verification.</td></tr><tr><td>Cash on delivery</td><td>No webhook</td><td>Staff mark the order paid/fulfilled.</td></tr></tbody></table></div>
+<h2 id="order-lifecycle">Order lifecycle</h2>
+
+<p><code>/dashboard/orders/</code> lists orders with status, payment status, customer, total and fulfilment details. Open an order to see line items, addresses, payment events, shipment tracking, notes and the audit trail.</p>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>pending</td><td>Order created but payment not confirmed.</td></tr><tr><td>processing / paid</td><td>Payment confirmed; fulfilment can begin.</td></tr><tr><td>shipped</td><td>Shipment tracking has been recorded.</td></tr><tr><td>delivered</td><td>Customer receipt confirmed.</td></tr><tr><td>cancelled</td><td>Order cancelled; stock may be restored.</td></tr><tr><td>refunded / partially refunded</td><td>Provider refund recorded; affiliate commission is reversed when applicable.</td></tr></tbody></table></div>
+<h2 id="discounts-and-gift-cards">Discounts and gift cards</h2>
+
+<p>Discounts at <code>/dashboard/discounts/</code> support percentage or fixed amounts, minimum spend, usage limits, active windows and code matching. Gift cards at <code>/dashboard/gift-cards/</code> support balances, expiry, recipient emails and optional artwork designs.</p>
+<p>Gift-card redemption is recorded as a payment/credit line; it does not bypass the order total. Treat gift-card codes like passwords and never publish unused codes.</p>
+
+<h2 id="shipping">Shipping and fulfilment</h2>
+
+<p>Shipping zones and methods live at <code>/dashboard/shipping/</code>. Each method sets a price, optional free-shipping threshold and destination coverage. Carriers and tracking templates can be added for shipment labels and public tracking timelines.</p>
+<p>When an order ships, record the carrier, tracking number and tracking URL. The customer order page and the shipping notification use the same shipment record.</p>
+
+<h2 id="subscriptions-and-loyalty">Subscriptions and loyalty</h2>
+
+<p>Subscription plans and member subscriptions are managed at <code>/dashboard/subscriptions/</code>; customers can subscribe, pause or cancel from <code>/account/subscriptions/</code>. Loyalty points are earned on paid orders and redeemed for single-use discount codes in the account rewards catalogue.</p>
+<p>Subscription and loyalty events write notifications and audit entries. A cancelled subscription does not erase past orders or points history.</p>
+
+<h2 id="affiliate-attribution">Affiliate attribution</h2>
+
+<p>Checkout stores the partner code and optional link code from the first-party cookies. A paid order creates an approved commission; cancellation or full refund reverses it. The full affiliate workflow is documented on the <a href="affiliates.html">Affiliates page</a>.</p>
+
+<h2 id="reports">Reports and exports</h2>
+
+<p><code>/dashboard/reports/</code> covers sales, products, customers, traffic, refunds, abandoned bags, newsletter and affiliate performance. Export the order or revenue dataset from the report surface or <code>/dashboard/orders/export/</code>.</p>
+<ul class="checklist"><li>Reconcile provider payouts against paid orders weekly.</li><li>Review refunds and failed payments before month end.</li><li>Check low stock and open purchase orders after a sales peak.</li><li>Confirm affiliate commissions after the refund window closes.</li></ul>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../operations/catalog.html"><small>Previous</small><span>← Catalog &amp; inventory</span></a><a class="next" href="../operations/content.html"><small>Next</small><span>CMS &amp; journal →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

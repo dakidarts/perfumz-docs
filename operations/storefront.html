@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Use the Perfumz Content Studio: page keys, section editing, theme tokens, navigation, live preview, drafts, revisions, publish and responsive/RTL behaviour.">
+  <title>Content Studio and themes · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a class="is-active" aria-current="page" href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Operate</span><span>Content Studio and themes</span></nav>
+        <p class="page-kicker">Operate · 02</p>
+        <h1>Content Studio and themes</h1>
+        <p class="lede">The Content Studio is the visual control plane for the public storefront. It stores section layouts and theme settings in the database so design changes can be previewed, revised and published without a deploy.</p>
+        <div class="page-meta"><span class="meta-pill">Operate</span><span class="meta-pill">Content Studio</span><span class="meta-pill">Theme</span><span class="meta-pill">Reviewed November 2026</span></div>
+        <figure class="figure"><a href="../assets/img/screens/studio-desktop.png"><img src="../assets/img/screens/studio-desktop.png" alt="The Perfumz Content Studio" loading="lazy"></a><figcaption><span>Content Studio</span><span>Editing</span></figcaption></figure>
+        <h2 id="what-it-owns">What the Studio owns</h2>
+<div class="table-wrap"><table><thead><tr><th>Surface</th><th>Stored in</th><th>Published to</th></tr></thead><tbody><tr><td>Page section layouts</td><td><code>Page.sections</code> and revisions</td><td>The public CMS page for that page key.</td></tr><tr><td>Theme tokens</td><td><code>ThemeSettings</code> and theme revisions</td><td>The global storefront and dashboard brand tokens.</td></tr><tr><td>Navigation</td><td><code>Menu</code> and <code>MenuItem</code></td><td>Header and footer menus.</td></tr><tr><td>Reusable sections</td><td><code>ReusableSection</code></td><td>Any page that inserts the reusable block.</td></tr></tbody></table></div><p>The Studio does not replace product records, orders or the journal. It edits the presentation layer around them.</p>
+<h2 id="editing-workflow">Editing workflow</h2>
+
+<ol class="steps">
+  <li><strong>Choose a page</strong> from the page picker. Each built-in page has a stable key such as <code>home</code>, <code>shop</code>, <code>product_cedar-after-rain</code> or <code>journal_detail</code>.</li>
+  <li><strong>Edit sections</strong> in the rail panel: add from the section library, reorder, duplicate, hide or delete. The inspector shows the fields for the selected section.</li>
+  <li><strong>Set theme tokens</strong> at <code>/dashboard/editor/</code> → Theme. Accent, ink, surfaces, muted text, lines, typography, header/footer variants and logo URLs are editable.</li>
+  <li><strong>Preview</strong> desktop, tablet and mobile. Staff previews use <code>?preview=1</code> and are allowed inside the Studio iframe.</li>
+  <li><strong>Save draft</strong>, then <strong>Publish</strong> when the preview is correct. Drafts are private; publishing writes the live section list and a revision.</li>
+</ol>
+<div class="callout"><p>The Studio is responsive. On phones the topbar keeps Save and Publish visible, the tool panel and inspector hand off instead of stacking, and RTL panels mirror to the correct side.</p></div>
+<h2 id="page-keys">Page keys and fallbacks</h2>
+
+<p>Page keys are stable identifiers, not URLs. Products use <code>product_&lt;slug&gt;</code>, collections use <code>collection_&lt;slug&gt;</code>, journal posts use <code>post_&lt;slug&gt;</code>; built-in pages use keys such as <code>home</code>, <code>shop</code>, <code>about</code>, <code>contact</code>, <code>help</code> and <code>affiliates</code>.</p>
+<p>If a page has no custom sections, the renderer falls back to the seeded layout for that key. Creating a new page in the dashboard gives it its own route under <code>/pages/&lt;slug&gt;/</code>.</p>
+
+<h2 id="theme-and-navigation">Theme and navigation</h2>
+
+<p>Theme changes are stored as tokens and can be revised. The logo and favicon URLs accept local media paths or absolute URLs. The header and footer menus are data-driven: each item points to an internal page, product, collection or an explicit URL.</p>
+<p>The Studio canvas has its own <strong>Preview theme</strong> control. It changes only the storefront preview and never the editor chrome or the shopper's saved theme. <strong>Default theme</strong> is the value that takes effect for shoppers after the theme is published.</p>
+<p>Changing a menu label does not break the destination. Removing a menu item does not delete the target page. Menus can be reordered by position and edited at <code>/dashboard/menus/</code>.</p>
+<figure class="figure"><a href="../assets/img/screens/studio-theme-desktop.png"><img src="../assets/img/screens/studio-theme-desktop.png" alt="The Perfumz Studio theme panel with a dark storefront preview and an independent light editor" loading="lazy"></a><figcaption><span>Preview theme - the storefront canvas changes without changing the editor chrome.</span><span>Content Studio</span></figcaption></figure>
+<h2 id="publishing-safely">Publishing safely</h2>
+
+<ul>
+  <li>Use a staff preview to check a product page with a real product, not just the home page.</li>
+  <li>Check the mobile preview before publishing a section with a large image or long headline.</li>
+  <li>Use revisions to compare a recent publish with the current draft.</li>
+  <li>Keep one person responsible for publishing during a campaign; concurrent edits are last-write-wins.</li>
+  <li>Publish the theme and page separately when diagnosing a visual change.</li>
+</ul>
+<pre><code># Content Studio data is in the database, not static files.
+# A deploy does not overwrite drafts or published sections.
+python manage.py check --settings config.settings_production</code></pre>
+<h2 id="troubleshooting">Troubleshooting the Studio</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Preview iframe is blank</td><td>The preview request was blocked by frame headers.</td><td>Confirm you are signed in as staff; normal pages are <code>DENY</code>, previews are <code>SAMEORIGIN</code>.</td></tr><tr><td>Save does nothing</td><td>A required section field or form validation failed.</td><td>Check the inspector for the field error and the server log.</td></tr><tr><td>Publish appears to succeed but the site is unchanged</td><td>A draft was saved but not published, or the page key is different.</td><td>Re-open the page picker and confirm the published revision.</td></tr><tr><td>Theme changed the dashboard but not the storefront</td><td>The editor chrome and the storefront preview have separate theme controls.</td><td>Publish the theme, then use Preview theme to inspect both modes. The editor theme never changes shopper-facing colours.</td></tr></tbody></table></div>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../operations/dashboard.html"><small>Previous</small><span>← Admin &amp; dashboard</span></a><a class="next" href="../operations/catalog.html"><small>Next</small><span>Catalog &amp; inventory →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Every external integration used by Perfumz, with the environment variables and operational ownership for each one.">
+  <title>Integration index · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a class="is-active" aria-current="page" href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Integrate</span><span>Integration index</span></nav>
+        <p class="page-kicker">Integrate · 01</p>
+        <h1>Integration index</h1>
+        <p class="lede">The platform is useful without most integrations and complete with them. This index shows which service owns which capability, what configuration it needs, and where the operational surface lives.</p>
+        <div class="page-meta"><span class="meta-pill">Integrate</span><span class="meta-pill">Configuration</span><span class="meta-pill">Providers</span><span class="meta-pill">Reviewed November 2026</span></div>
+        
+        <h2 id="integration-map">Integration map</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Provider / mechanism</th><th>Required values</th><th>Safe default</th></tr></thead><tbody><tr><td>Database</td><td>PostgreSQL (production), SQLite (local)</td><td><code>DB_*</code> or <code>POSTGRES_*</code></td><td>SQLite locally; PostgreSQL on the VPS.</td></tr><tr><td>Email</td><td>SMTP or Resend / SendGrid / Postmark / Mailgun</td><td><code>DJANGO_EMAIL_*</code>, provider key</td><td>SMTP backend; console in local tests.</td></tr><tr><td>Payments</td><td>Stripe, Flutterwave, PayPal, cash on delivery</td><td><code>STRIPE_*</code>, <code>FLW_*</code>, <code>PAYPAL_*</code></td><td>COD only until a provider is configured.</td></tr><tr><td>Newsletter</td><td>Local capture or Mailchimp</td><td><code>NEWSLETTER_ESP</code>, <code>MAILCHIMP_*</code></td><td>Local capture.</td></tr><tr><td>Authentication</td><td>Password, Google OAuth, Apple OAuth, TOTP 2FA</td><td>OAuth client IDs and secrets</td><td>Password login; 2FA is opt-in per staff member.</td></tr><tr><td>AI</td><td>Local deterministic assistant or OpenAI</td><td><code>AI_PROVIDER</code>, <code>OPENAI_API_KEY</code></td><td>Local.</td></tr><tr><td>Push</td><td>Browser web push with VAPID</td><td><code>VAPID_PUBLIC_KEY</code>, <code>VAPID_PRIVATE_KEY</code></td><td>Disabled until keys are generated.</td></tr><tr><td>Social</td><td>X, LinkedIn, Meta/Instagram, Pinterest, TikTok adapters</td><td>Channel tokens and IDs</td><td>Scheduler idle.</td></tr><tr><td>Analytics</td><td>First-party plus optional GA4 / Meta CAPI</td><td><code>GA4_API_SECRET</code>, <code>META_CAPI_TOKEN</code></td><td>First-party analytics only.</td></tr><tr><td>Webhooks</td><td>Outbound signed event delivery</td><td><code>WebhookEndpoint</code> records</td><td>No endpoints until created.</td></tr></tbody></table></div>
+<h2 id="ownership">Operational ownership</h2>
+
+<p>Each integration has a clear failure boundary. A missing email key prevents sends but does not block checkout. A missing card provider switches checkout to cash on delivery. A missing push key leaves the push composer idle. The platform should remain usable with only the database, static files and the core web service.</p>
+<div class="callout tip"><p>Configure one provider at a time and verify it before adding the next. Most production incidents come from a half-configured provider, not from a missing feature.</p></div>
+<h2 id="health-surfaces">Where to check each integration</h2>
+<div class="table-wrap"><table><thead><tr><th>Surface</th><th>Path</th></tr></thead><tbody><tr><td>Integration health and test email</td><td><code>/dashboard/settings/</code></td></tr><tr><td>Email delivery log</td><td><code>/dashboard/emails/</code></td></tr><tr><td>Webhook delivery log</td><td><code>/dashboard/webhooks/</code></td></tr><tr><td>Analytics provider health</td><td><code>/dashboard/analytics/</code></td></tr><tr><td>Application readiness</td><td><code>/health/ready/</code></td></tr><tr><td>Service logs</td><td><code>journalctl -u perfumz</code></td></tr></tbody></table></div>
+<h2 id="secrets">Secrets and configuration</h2>
+
+<p>Provider secrets belong in <code>.env</code> or the systemd environment, never in templates, the database or git. Database-backed settings can select a provider and hold public IDs, but not private API keys. Rotate a key by editing <code>.env</code>, restarting <code>perfumz</code>, and verifying the affected surface.</p>
+<pre><code>sudo systemctl restart perfumz
+curl -fsS http://127.0.0.1:8007/health/ready/
+sudo journalctl -u perfumz -n 60 --no-pager</code></pre>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../operations/licensing.html"><small>Previous</small><span>← License &amp; releases</span></a><a class="next" href="../integrations/database-storage.html"><small>Next</small><span>Database &amp; storage →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

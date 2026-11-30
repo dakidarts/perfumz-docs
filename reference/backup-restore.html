@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Perfumz backup and restore runbook: manual S3-only PostgreSQL and media archives, private bucket setup, retention and restore drills.">
+  <title>Backup and restore · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a class="is-active" aria-current="page" href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Reference</span><span>Backup and restore</span></nav>
+        <p class="page-kicker">Reference · 03</p>
+        <h1>Backup and restore</h1>
+        <p class="lede">Backups are manual-only and S3-only. There is no backup timer and no local archive, so the VPS disk is never used as backup storage.</p>
+        <div class="page-meta"><span class="meta-pill">Reference</span><span class="meta-pill">Backup</span><span class="meta-pill">Recovery</span><span class="meta-pill">Reviewed November 2026</span></div>
+        
+        <h2 id="what-is-backed-up">What is backed up</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Archive</th><th>Method</th></tr></thead><tbody><tr><td>PostgreSQL</td><td><code>db-&lt;timestamp&gt;.sql.gz</code></td><td><code>pg_dump --clean --if-exists</code> through gzip.</td></tr><tr><td>SQLite (local)</td><td><code>db-&lt;timestamp&gt;.sql.gz</code></td><td>SQLite backup API, then gzip.</td></tr><tr><td>Local media (including private)</td><td><code>media-&lt;timestamp&gt;.tar.gz</code></td><td>Tar archive of <code>media/</code>.</td></tr><tr><td>Public S3 media</td><td><code>media-&lt;timestamp&gt;.tar.gz</code></td><td>Downloaded into <code>media/s3-media/</code> inside the archive.</td></tr><tr><td>Static</td><td>Not archived</td><td>Rebuilt by <code>collectstatic</code>.</td></tr><tr><td>Documentation</td><td>In release package</td><td>Static HTML shipped with the application.</td></tr></tbody></table></div><p>The database dump and media archive are staged in a temporary directory, uploaded to <code>s3://BACKUP_S3_BUCKET/backups/&lt;timestamp&gt;/</code>, then removed from the VPS. Nothing is written to a persistent local backup directory.</p>
+<h2 id="manual-backup">Manual backup</h2>
+<pre><code># Create and harden the private bucket once the IAM policy allows it
+python manage.py setup_backup_bucket
+
+# Run a backup on demand
+python manage.py create_backup --confirm --keep 14
+
+# Or use Dashboard -&gt; Backups -&gt; Create backup now</code></pre><p><code>BACKUP_S3_BUCKET</code> is required. If it is missing the command fails closed; there is no local-disk fallback. The bucket is separate from the public media/static bucket and has public access blocked, AES256 encryption and versioning enabled. The dashboard action and the command are the only backup triggers; no systemd timer or cron job is installed.</p>
+<h2 id="private-bucket">Private bucket and IAM</h2>
+
+<p>Attach <code>deploy/aws-backup-policy.json</code> to the application IAM user alongside the existing media/static policy. It grants bucket creation and hardening, plus object access only under the <code>backups/</code> prefix. Remove <code>s3:CreateBucket</code> after the bucket exists if you want to tighten the policy further.</p>
+<pre><code>BACKUP_S3_BUCKET=perfumz-backups-708076751352
+BACKUP_S3_PREFIX=backups
+BACKUP_S3_REGION=us-east-2
+BACKUP_S3_SSE=AES256
+BACKUP_S3_KMS_KEY_ID=
+BACKUP_KEEP=14</code></pre><div class="callout warning"><p>Never point BACKUP_S3_BUCKET at the public media/static bucket. The command rejects that configuration.</p></div>
+<h2 id="restore-postgresql">Restore PostgreSQL</h2>
+
+<p>Do not restore over the live database under traffic. Stop the application, keep the damaged database for investigation, and restore into a separate database first.</p>
+<pre><code>sudo systemctl stop perfumz
+aws s3 cp s3://&lt;backup-bucket&gt;/backups/&lt;timestamp&gt;/db-&lt;timestamp&gt;.sql.gz - \
+  | gunzip -c | sudo -u postgres psql perfumz_restore
+sudo -u postgres psql perfumz_restore -c &#x27;select count(*) from commerce_order;&#x27;
+sudo systemctl start perfumz</code></pre><p>After switching, run <code>migrate</code> only if the restored backup predates the current schema, and run <code>check --deploy</code> before opening traffic.</p>
+<h2 id="restore-media">Restore media</h2>
+<pre><code>sudo systemctl stop perfumz
+aws s3 cp s3://&lt;backup-bucket&gt;/backups/&lt;timestamp&gt;/media-&lt;timestamp&gt;.tar.gz /tmp/
+tar -xzf /tmp/media-&lt;timestamp&gt;.tar.gz \
+  -C /srv/perfumz
+sudo chown -R perfumz:perfumz /srv/perfumz/media
+sudo chmod -R a+rX /srv/perfumz/media
+sudo systemctl start perfumz</code></pre><p>The archive includes local private media under <code>media/private/</code> and public S3 media under <code>media/s3-media/</code>. Restore public S3 objects to the media bucket with <code>sync_media_to_s3</code> or an S3 copy after extracting; private files stay on local disk.</p>
+<h2 id="drill">Restore drill</h2>
+
+<ul class="checklist">
+  <li>Choose an archive older than the current release.</li>
+  <li>Restore it into a separate database and media directory.</li>
+  <li>Run migrations, checks and a read-only smoke test.</li>
+  <li>Confirm an order, a customer, a product and an affiliate record are present.</li>
+  <li>Record the restore duration and any missing dependency.</li>
+  <li>Delete the drill database and media copy when finished.</li>
+</ul>
+
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../reference/commands.html"><small>Previous</small><span>← Commands &amp; timers</span></a><a class="next" href="../reference/security.html"><small>Next</small><span>Hardening checklist →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

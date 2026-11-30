@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Operate the Perfumz affiliate programme: 5–8 character codes, short links, attribution, commissions, refunds, payouts, partner console and public terms.">
+  <title>Affiliate programme · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a class="is-active" aria-current="page" href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Operate</span><span>Affiliate programme</span></nav>
+        <p class="page-kicker">Operate · 10</p>
+        <h1>Affiliate programme</h1>
+        <p class="lede">The affiliate programme lets approved partners share branded links and earn on referred orders. Codes, links, clicks, orders, commissions and payouts are first-party records with an audit trail.</p>
+        <div class="page-meta"><span class="meta-pill">Operate</span><span class="meta-pill">Affiliates</span><span class="meta-pill">Payouts</span><span class="meta-pill">Reviewed November 2026</span></div>
+        
+        <h2 id="programme-settings">Programme settings</h2>
+
+<p><code>AffiliateProgramSettings</code> controls whether the programme is open, auto-approval, the default and maximum commission rates, the attribution window and the minimum payout. Edit it from the affiliate dashboard or Advanced admin.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>Enabled</td><td>On</td><td>Off closes new applications; existing partners can still sign in.</td></tr><tr><td>Auto-approve</td><td>On</td><td>New applications are approved immediately when enabled.</td></tr><tr><td>Default rate</td><td>10%</td><td>Commission applied to new partners.</td></tr><tr><td>Maximum rate</td><td>20%</td><td>Hard cap for every partner.</td></tr><tr><td>Attribution window</td><td>30 days</td><td>First-party cookie lifetime.</td></tr><tr><td>Minimum payout</td><td>50</td><td>Balance required before a request.</td></tr></tbody></table></div>
+<h2 id="codes-and-links">Codes and links</h2>
+
+<p>Every partner gets a unique <strong>5–8 character</strong> code made of lowercase letters and numbers. Reserved words such as <code>admin</code>, <code>shop</code>, <code>i</code> and <code>checkout</code> are rejected. Partners can rebrand their default code from the partner console; collisions are checked across profile codes and extra link codes.</p>
+<p>Partners can also create product links or custom destination links. Each gets its own 5–8 character short code and records clicks and conversions independently.</p>
+
+<h2 id="short-urls">Short URL forms</h2>
+
+<p>When a dedicated short host is configured, the default link is <code>https://go.perfumz.com/&lt;code&gt;</code>. Without it, the link is <code>https://perfumz.com/i/&lt;code&gt;/</code>. Legacy <code>/r/&lt;code&gt;/</code> and <code>/a/&lt;code&gt;/</code> routes remain available.</p>
+<div class="callout warning"><p>The short host must be a subdomain of the canonical site so the attribution cookie survives the redirect. The production settings refuse a different domain.</p></div><div class="table-wrap"><table><thead><tr><th>Form</th><th>Example</th><th>DNS / TLS</th></tr></thead><tbody><tr><td>Path</td><td><code>/i/house7/</code></td><td>No extra DNS.</td></tr><tr><td>Subdomain</td><td><code>go.perfumz.com/house7</code></td><td>Add the host to DNS, <code>ALLOWED_HOSTS</code>, Nginx and the certificate.</td></tr></tbody></table></div>
+<h2 id="attribution-and-commission">Attribution and commission</h2>
+
+<p>A click records the partner, optional link, path, IP, user agent, referrer, session and conversion state. The partner code and link code are stored on the order at checkout. A paid order creates a referral commission; cancellation or full refund reverses it.</p>
+<p>The commission rate is capped by the programme maximum. Commission is calculated on the order subtotal, not shipping or tax. Link conversions and partner lifetime totals update automatically.</p>
+
+<h2 id="partner-console">Partner console</h2>
+
+<p><code>/account/affiliate/</code> lets a partner apply, copy their default link, rebrand their code, create product/custom links, view referrals and commission, save payout details and request a payout. The console shows clicks, conversions, conversion rate, total earned, balance and payout history.</p>
+
+<h2 id="public-terms">Public programme and terms</h2>
+
+<p><code>/affiliates/</code> contains the programme story, the application form and the full <code>#affiliate-terms</code> agreement: joining, branded codes, attribution, commission and returns, payouts, promotion standards, termination and contact. The copy is translated into French, Spanish, Portuguese and Arabic.</p>
+
+<h2 id="staff-operations">Staff operations</h2>
+
+<p><code>/dashboard/affiliates/</code> shows programme state, partner/applicant counts, clicks, orders, conversion rate, commission earned and available balance. Staff can approve or suspend a partner, adjust the rate within the cap, record a direct payout, and mark or cancel pending payout requests.</p>
+<pre><code># Affiliate regression suite
+python manage.py test apps.affiliate
+
+# Inspect a partner code and link
+.venv/bin/python manage.py shell -c &quot;from apps.affiliate.models import AffiliateProfile; print(list(AffiliateProfile.objects.values_list(&#x27;code&#x27;,&#x27;status&#x27;)))&quot;</code></pre><p>Every application, decision, code change, link change and payout writes an audit entry and, where relevant, a notification or webhook.</p>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../operations/reviews.html"><small>Previous</small><span>← Reviews &amp; Q&amp;A</span></a><a class="next" href="../operations/localization.html"><small>Next</small><span>Languages &amp; RTL →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

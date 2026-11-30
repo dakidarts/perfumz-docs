@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Every Perfumz management command, the scheduled jobs entry point and the systemd timers used on the VPS.">
+  <title>Commands and timers · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a class="is-active" aria-current="page" href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Reference</span><span>Commands and timers</span></nav>
+        <p class="page-kicker">Reference · 02</p>
+        <h1>Commands and timers</h1>
+        <p class="lede">Management commands fall into first-install seeds, recurring operations and one-shot diagnostics. systemd timers own host-level scheduling; there is no Celery or Redis.</p>
+        <div class="page-meta"><span class="meta-pill">Reference</span><span class="meta-pill">Commands</span><span class="meta-pill">systemd</span><span class="meta-pill">Reviewed November 2026</span></div>
+        
+        <h2 id="install-and-content">Install and content</h2>
+<pre><code>python manage.py migrate
+python manage.py seed_perfumz --pages-only
+python manage.py setup_store
+python manage.py setup_store --check
+python manage.py seed_perfumz --products-only
+python manage.py seed_perfumz --catalogue-only
+python manage.py seed_perfumz
+python manage.py seed_perfumz --fresh-pages
+python manage.py sync_staff_roles
+python manage.py collectstatic --noinput</code></pre><p><code>setup_store</code> is the buyer-facing first-run installer: identity, owner account, optional pages/catalogue and an environment report. <code>seed_perfumz --pages-only</code> is idempotent and creates only the built-in CMS pages and revisions. <code>--products-only</code> creates the five fragrance products with their images and variants. <code>--catalogue-only</code> adds collections, bundles, reviews, media and shipping without users, customers, pages or orders. The full seed additionally creates demo users, customers and orders, so keep it out of production. <code>--fresh-pages</code> replaces page sections with the seed layout; use it deliberately.</p>
+<h2 id="recurring-jobs">Recurring jobs</h2>
+<pre><code>python manage.py run_scheduled_jobs
+python manage.py run_scheduled_jobs --list
+python manage.py run_scheduled_jobs --only send_email_campaigns
+python manage.py send_email_campaigns --limit 10
+python manage.py run_email_automations
+python manage.py retry_emails --limit 100
+python manage.py retry_webhooks
+python manage.py process_cdn_invalidations
+python manage.py invalidate_cdn --path /media/2026/11/bottle.jpg
+python manage.py send_appointment_reminders
+python manage.py send_waitlist_notifications
+python manage.py send_analytics_purchases
+python manage.py publish_social_posts
+python manage.py sync_newsletter --limit 500</code></pre><div class="table-wrap"><table><thead><tr><th>Job</th><th>Purpose</th></tr></thead><tbody><tr><td><code>send_email_campaigns</code></td><td>Scheduled campaigns, A/B winners and optimal-time queue.</td></tr><tr><td><code>run_email_automations</code></td><td>Lifecycle journeys.</td></tr><tr><td><code>retry_emails</code></td><td>Retry failed transactional deliveries.</td></tr><tr><td><code>retry_webhooks</code></td><td>Retry failed outbound webhooks.</td></tr><tr><td><code>process_cdn_invalidations</code></td><td>Process pending CloudFront cache invalidations.</td></tr><tr><td><code>send_appointment_reminders</code></td><td>Complete past appointments and send reminders.</td></tr><tr><td><code>send_waitlist_notifications</code></td><td>Back-in-stock emails.</td></tr><tr><td><code>send_analytics_purchases</code></td><td>GA4/Meta purchase events.</td></tr><tr><td><code>publish_social_posts</code></td><td>Due social posts.</td></tr><tr><td><code>sync_newsletter</code></td><td>Mailchimp subscriber sync.</td></tr></tbody></table></div>
+<h2 id="backups">Backups</h2>
+<pre><code>python manage.py setup_backup_bucket
+python manage.py create_backup --confirm --keep 14
+python manage.py create_backup --confirm --skip-media --keep 7
+python manage.py create_backup --confirm --skip-database --keep 7</code></pre><p>Backups are manual-only and S3-only. <code>setup_backup_bucket</code> creates and hardens the private bucket once the IAM policy permits it. <code>create_backup</code> stages the dump and media archive in a temporary directory, uploads them to <code>s3://BACKUP_S3_BUCKET/backups/&lt;timestamp&gt;/</code>, and removes the staging files. If <code>BACKUP_S3_BUCKET</code> is missing the command fails closed. Production PostgreSQL backups require <code>pg_dump</code> from <code>postgresql-client</code>.</p>
+<h2 id="push-and-pwa">Push and PWA</h2>
+<pre><code>python manage.py generate_vapid_keys
+python manage.py send_push_notification --help</code></pre><p>Run <code>generate_vapid_keys</code> once, store the output in <code>.env</code>, and restart the web service. The push composer is at <code>/dashboard/push/</code>.</p>
+<h2 id="systemd-timers">systemd timers</h2>
+<pre><code>systemctl list-timers &#x27;perfumz*&#x27;
+sudo systemctl start perfumz-jobs.service
+journalctl -u perfumz-jobs -n 100 --no-pager</code></pre><div class="table-wrap"><table><thead><tr><th>Unit</th><th>Schedule</th><th>Command</th></tr></thead><tbody><tr><td><code>perfumz-jobs.timer</code></td><td>5 minutes after boot, then every 5 minutes</td><td><code>run_scheduled_jobs</code></td></tr></tbody></table></div><p>There is no backup timer. Backups are triggered manually from the dashboard or with <code>create_backup</code>.</p>
+<h2 id="diagnostics">Diagnostics</h2>
+<pre><code>python manage.py check
+python manage.py check --deploy --settings config.settings_production
+python manage.py makemigrations --check --dry-run
+python manage.py showmigrations
+python manage.py test
+.venv/bin/python scripts/audit_ui_translations.py</code></pre><p>Use <code>check --deploy</code> as a release gate. It must report no warnings; <code>deploy/verify.sh</code> exercises the same settings through Gunicorn.</p>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../reference/environment.html"><small>Previous</small><span>← Environment variables</span></a><a class="next" href="../reference/backup-restore.html"><small>Next</small><span>Backup &amp; restore →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

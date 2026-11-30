@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Organize Perfumz images, posters, documents and video assets with folders, metadata, SHA-256 deduplication, private assets, S3/CloudFront storage and CDN purges.">
+  <title>Media library · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a class="is-active" aria-current="page" href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Operate</span><span>Media library</span></nav>
+        <p class="page-kicker">Operate · 06</p>
+        <h1>Media library</h1>
+        <p class="lede">The media library is the shared asset source for the storefront, Content Studio, journal, banners and Email Studio. One record should serve every surface that needs the same image.</p>
+        <div class="page-meta"><span class="meta-pill">Operate</span><span class="meta-pill">Media</span><span class="meta-pill">Assets</span><span class="meta-pill">Reviewed November 2026</span></div>
+        <figure class="figure"><a href="../assets/img/screens/media-desktop.png"><img src="../assets/img/screens/media-desktop.png" alt="The Perfumz media library in the staff console" loading="lazy"></a><figcaption><span>Media library</span><span>Media</span></figcaption></figure>
+        <h2 id="the-library">The library</h2>
+
+<p><code>/dashboard/media/</code> provides a searchable grid, folders, asset detail, alt text, tags, dimensions and usage information. Uploads are available from the library and from the Content Studio, email and banner inspectors through the media picker.</p>
+<p>Supported asset roles include portrait, landscape, gallery, poster, video and document. Use the role that matches the surface; the product page and collection cards expect specific crops.</p>
+
+<h2 id="folders-and-metadata">Folders and metadata</h2>
+
+<p>Create a folder for a campaign, product line or editorial story before uploading. Renaming a folder keeps its assets; deleting a folder moves its assets rather than deleting them. The quick menu exposes edit, copy URL, download, favourite and delete actions.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Use</th></tr></thead><tbody><tr><td>Name</td><td>Human-readable label used in search and the picker.</td></tr><tr><td>Alt text</td><td>Accessible description; required for meaningful storefront images.</td></tr><tr><td>Tags</td><td>Comma-separated search terms.</td></tr><tr><td>Folder</td><td>Grouping for campaigns and product families.</td></tr><tr><td>Role</td><td>Portrait, landscape, gallery, poster, video or document.</td></tr></tbody></table></div>
+<h2 id="upload-limits">Upload limits</h2>
+
+<p>Django accepts files up to 25 MB in memory and Nginx allows a 30 MB request body. Product photography should be compressed before upload; the browser does not resize originals. The media API returns up to 80 matching images for the picker.</p>
+<pre><code># Check the effective limits
+.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+from django.conf import settings
+print(settings.DATA_UPLOAD_MAX_MEMORY_SIZE)
+print(settings.FILE_UPLOAD_MAX_MEMORY_SIZE)
+PY</code></pre>
+<h2 id="storage-modes">Storage and serving</h2>
+
+<p>Two storage modes are supported. <strong>Local disk</strong> is the default: Nginx serves <code>/media/</code> from <code>/srv/perfumz/media/</code>, while Django serves it in development. <strong>S3 + CloudFront</strong> is enabled with <code>USE_S3=1</code>: media goes to the <code>media/</code> prefix, collected static to <code>static/</code>, and CloudFront delivers both.</p>
+<div class="table-wrap"><table><thead><tr><th>Asset</th><th>Local mode</th><th>S3 / CloudFront mode</th></tr></thead><tbody><tr><td>Public media</td><td><code>/media/&lt;key&gt;</code> via Nginx</td><td><code>https://CLOUDFRONT_DOMAIN/media/&lt;key&gt;</code></td></tr><tr><td>Static</td><td><code>/static/&lt;key&gt;</code> via Nginx</td><td><code>https://CLOUDFRONT_DOMAIN/static/&lt;key&gt;</code></td></tr><tr><td>Private media</td><td><code>/media/private/&lt;key&gt;</code> via authenticated Django view</td><td>Local authenticated URL (not uploaded to S3)</td></tr></tbody></table></div><pre><code>USE_S3=1
+AWS_STORAGE_BUCKET_NAME=perfumz-media
+AWS_S3_REGION_NAME=me-central-1
+CLOUDFRONT_DOMAIN=cdn.perfumz.com
+CLOUDFRONT_DISTRIBUTION_ID=E123EXAMPLE
+CLOUDFRONT_SIGNED_URLS=1
+CLOUDFRONT_KEY_ID=K123EXAMPLE
+CLOUDFRONT_PRIVATE_KEY_PATH=/etc/perfumz/cloudfront-private.pem</code></pre><div class="callout tip"><p>The local fallback remains production-ready when Nginx serves MEDIA_ROOT. S3 is optional for public assets, but backups always require the private S3 backup bucket.</p></div>
+<h2 id="deduplication-and-private">Deduplication and private media</h2>
+
+<p>The upload flow computes a SHA-256 checksum and skips a duplicate file in the same visibility class. Private uploads are stored through the private storage adapter; public uploads through the media adapter. A private asset can be moved to public (or back) from the media drawer or Django admin, and the old public key is queued for CDN invalidation.</p>
+<p>Private local files are never exposed by the public Nginx <code>/media/</code> alias. Nginx proxies <code>/media/private/</code> to Django, which checks staff or uploader access and returns <code>Cache-Control: private, no-store</code>.</p>
+
+<h2 id="cdn-management">CDN management</h2>
+
+<p>The media dashboard shows the active backend, CloudFront host, signed-URL state and pending invalidations. Staff can purge one public asset from the drawer or the whole media library from the header. Invalidation requests are durable database records, processed by the jobs timer or immediately from the CDN admin.</p>
+<pre><code>python manage.py invalidate_cdn --path /media/2026/11/bottle.jpg
+python manage.py process_cdn_invalidations
+python manage.py run_scheduled_jobs --only process_cdn_invalidations</code></pre>
+<h2 id="backups">Media backups</h2>
+
+<p><code>create_backup</code> writes <code>media-&lt;timestamp&gt;.tar.gz</code> for local media. S3 media is not copied into that archive; enable bucket versioning plus a replication/backup job for object storage. Restore local media only while the application is stopped or in maintenance mode, then verify a sample image and a product page.</p>
+<pre><code>gunzip -c backups/db-&lt;timestamp&gt;.sql.gz | sudo -u postgres psql perfumz
+tar -xzf backups/media-&lt;timestamp&gt;.tar.gz -C /srv/perfumz</code></pre>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Upload returns 413</td><td>Nginx body limit or Django upload limit exceeded.</td><td>Reduce the file or raise <code>client_max_body_size</code> and the Django limits together.</td></tr><tr><td>Image 404 after upload</td><td>Media alias, S3 key or permissions are wrong.</td><td>Check the Nginx alias or the bucket object key and CloudFront origin path.</td></tr><tr><td>Image URL uses the S3 hostname</td><td>CloudFront is not configured or <code>USE_S3</code> changed without a restart.</td><td>Set <code>CLOUDFRONT_DOMAIN</code> and restart the service.</td></tr><tr><td>Private asset cannot be opened</td><td>You are anonymous or not the uploader/staff.</td><td>Sign in as staff or the uploader; private media stays local and requires that authenticated route.</td></tr><tr><td>CDN purge says not configured</td><td>Distribution ID or AWS credentials are missing.</td><td>Set <code>CLOUDFRONT_DISTRIBUTION_ID</code> and credentials/IAM role, then restart.</td></tr><tr><td>Deleted asset still renders</td><td>The page or email still references its URL.</td><td>Purge the CDN path and update the referencing section or email.</td></tr></tbody></table></div>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../operations/content.html"><small>Previous</small><span>← CMS &amp; journal</span></a><a class="next" href="../operations/marketing.html"><small>Next</small><span>Marketing &amp; email →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>

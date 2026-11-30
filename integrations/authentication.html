@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Configure Perfumz email/username login, password reset, Google and Apple OAuth, account linking and TOTP two-factor authentication.">
+  <title>Authentication and social sign-in · Perfumz Documentation</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("perfumz-docs-theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/documentation.css">
+  <link rel="icon" href="../assets/img/brand/favicon.png" type="image/png">
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/documentation.js" defer></script>
+  <script src="../assets/js/demo-status.js" defer></script>
+</head>
+<body class="" data-root="../">
+  <a class="skip-link" href="#main-content">Skip to documentation</a>
+  <div class="read-progress" data-read-progress></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Perfumz documentation home">
+      <img class="brand-logo brand-logo--light" src="../assets/img/brand/gold-logo.svg" alt="Perfumz" width="106" height="42">
+      <img class="brand-logo brand-logo--dark" src="../assets/img/brand/white-logo.svg" alt="" width="106" height="42" aria-hidden="true">
+      <span class="brand-copy"><span>Operations manual</span></span>
+    </a>
+    <div class="topbar-main">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="docs-sidebar" aria-expanded="false" aria-label="Open documentation navigation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search installation, Studio, affiliates, deployment…</span>
+        <span class="search-key">⌘K</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="sun"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Theme</span>
+        </button>
+        <button class="icon-button" type="button" data-print aria-label="Print this page" title="Print this page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" data-sidebar-scrim></div>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar"><div class="sidebar-group"><p class="sidebar-label">Start here</p><nav aria-label="Start here documentation"><a href="../index.html">Overview</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Set up</p><nav aria-label="Set up documentation"><a href="../getting-started/installation.html">Installation</a><a href="../getting-started/configuration.html">Configuration</a><a href="../getting-started/server-setup.html">Server setup</a><a href="../getting-started/deployment.html">Deployment</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Operate</p><nav aria-label="Operate documentation"><a href="../operations/dashboard.html">Admin &amp; dashboard</a><a href="../operations/storefront.html">Content Studio</a><a href="../operations/catalog.html">Catalog &amp; inventory</a><a href="../operations/orders.html">Orders &amp; commerce</a><a href="../operations/content.html">CMS &amp; journal</a><a href="../operations/media.html">Media library</a><a href="../operations/marketing.html">Marketing &amp; email</a><a href="../operations/banners.html">Banners &amp; announcements</a><a href="../operations/reviews.html">Reviews &amp; Q&amp;A</a><a href="../operations/affiliates.html">Affiliates</a><a href="../operations/localization.html">Languages &amp; RTL</a><a href="../operations/security.html">Security &amp; 2FA</a><a href="../operations/analytics.html">Analytics &amp; reports</a><a href="../operations/support.html">Support &amp; chat</a><a href="../operations/licensing.html">License &amp; releases</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Integrate</p><nav aria-label="Integrate documentation"><a href="../integrations/index.html">Integration index</a><a href="../integrations/database-storage.html">Database &amp; storage</a><a href="../integrations/email.html">Email &amp; newsletter</a><a href="../integrations/payments.html">Payments</a><a class="is-active" aria-current="page" href="../integrations/authentication.html">Authentication &amp; social</a><a href="../integrations/ai.html">AI &amp; automation</a><a href="../integrations/api-webhooks.html">API &amp; webhooks</a><a href="../integrations/pwa-push.html">PWA &amp; push</a><a href="../integrations/observability.html">Observability &amp; health</a></nav></div><div class="sidebar-group"><p class="sidebar-label">Reference</p><nav aria-label="Reference documentation"><a href="../reference/environment.html">Environment variables</a><a href="../reference/commands.html">Commands &amp; timers</a><a href="../reference/backup-restore.html">Backup &amp; restore</a><a href="../reference/security.html">Hardening checklist</a><a href="../reference/troubleshooting.html">Troubleshooting</a></nav></div><div class="sidebar-foot"><p>Perfumz Operations Manual<br>Reviewed November 2026.</p><p><a href="https://demo-perfumz.dakidarts.com/">Live site</a> · <a href="https://demo-perfumz.dakidarts.com/dashboard/">Staff dashboard</a></p></div></aside>
+    <main class="main" id="main-content">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span>Integrate</span><span>Authentication and social sign-in</span></nav>
+        <p class="page-kicker">Integrate · 05</p>
+        <h1>Authentication and social sign-in</h1>
+        <p class="lede">Customers sign in with an email or username and a password. Staff can add TOTP. Google and Apple OAuth are optional; linking an identity never removes the last usable sign-in method.</p>
+        <div class="page-meta"><span class="meta-pill">Integrate</span><span class="meta-pill">Auth</span><span class="meta-pill">OAuth</span><span class="meta-pill">Reviewed November 2026</span></div>
+        
+        <h2 id="password-auth">Password authentication</h2>
+
+<p>The custom user model uses an email-or-username backend. Registration, login, logout, forgot-password, reset and account settings are under <code>/account/</code>. Password validators enforce minimum length, common-password, numeric and user-attribute checks.</p>
+<div class="table-wrap"><table><thead><tr><th>Surface</th><th>Path</th></tr></thead><tbody><tr><td>Sign in</td><td><code>/account/login/</code></td></tr><tr><td>Register</td><td><code>/account/register/</code></td></tr><tr><td>Forgot password</td><td><code>/account/forgot-password/</code></td></tr><tr><td>Reset</td><td><code>/account/reset/&lt;uidb64&gt;/&lt;token&gt;/</code></td></tr><tr><td>Security settings</td><td><code>/account/security/</code></td></tr></tbody></table></div>
+<h2 id="social-oauth">Google and Apple OAuth</h2>
+
+<p>Social sign-in uses OAuth callbacks at <code>/account/oauth/google/callback/</code> and <code>/account/oauth/apple/callback/</code>. Register those exact URLs with each provider and set the client IDs/secrets in <code>.env</code>. Apple requires the team ID, key ID and private key in addition to the client ID.</p>
+<pre><code>GOOGLE_OAUTH_CLIENT_ID=...
+GOOGLE_OAUTH_CLIENT_SECRET=...
+APPLE_OAUTH_CLIENT_ID=...
+APPLE_OAUTH_TEAM_ID=...
+APPLE_OAUTH_KEY_ID=...
+APPLE_OAUTH_PRIVATE_KEY=...</code></pre><div class="callout warning"><p>Use the production callback URLs in the provider console. A localhost callback will not work on the live domain.</p></div>
+<h2 id="account-linking">Identity linking</h2>
+
+<p>Signed-in customers can link or unlink Google and Apple identities from account settings. The account guard prevents removing the last usable sign-in method, so a customer cannot lock themselves out by unlinking the only provider they can use.</p>
+
+<h2 id="two-factor">Two-factor authentication</h2>
+
+<p>Staff can enroll a TOTP authenticator and generate recovery codes. The security workbench tracks login attempts, IP blocks and rate-limit configuration. Require 2FA for anyone who can issue refunds, change payouts, edit settings or use the Django admin.</p>
+<pre><code># Generate recovery material in a controlled support flow.
+# Never ask a customer to send a TOTP code or recovery code by email.
+open http://127.0.0.1:8000/account/security/</code></pre>
+<h2 id="sessions">Sessions and cookies</h2>
+
+<p>Production sessions use the database backend, so they survive worker restarts and are shared by all Gunicorn workers. Session and CSRF cookies are secure and HTTP-only where the frontend does not need to read them; the CSRF cookie remains readable because the Studio sends fetch requests with the token.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Production value</th></tr></thead><tbody><tr><td><code>SESSION_ENGINE</code></td><td>Database-backed sessions.</td></tr><tr><td><code>SESSION_COOKIE_SECURE</code></td><td><code>True</code>.</td></tr><tr><td><code>CSRF_COOKIE_SECURE</code></td><td><code>True</code>.</td></tr><tr><td><code>SESSION_COOKIE_HTTPONLY</code></td><td><code>True</code>.</td></tr><tr><td><code>CSRF_COOKIE_HTTPONLY</code></td><td><code>False</code> for Studio fetch.</td></tr></tbody></table></div>
+        <nav class="page-nav" aria-label="Page navigation"><a class="prev" href="../integrations/payments.html"><small>Previous</small><span>← Payments</span></a><a class="next" href="../integrations/ai.html"><small>Next</small><span>AI &amp; automation →</span></a></nav>
+        <footer class="page-footer">Perfumz Operations Manual · English reference · Reviewed November 2026</footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <nav id="toc-nav"></nav>
+      <button class="toc-back" type="button" data-back-to-top>Back to top ↑</button>
+    </aside>
+  </div>
+
+  <div class="search-dialog" id="docs-search" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="docs-search-title">
+      <h2 id="docs-search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search documentation</h2>
+      <div class="search-panel-head">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="docs-search-input" type="search" placeholder="Search sections, commands, integrations…" autocomplete="off" spellcheck="false" aria-controls="docs-search-results" aria-autocomplete="list">
+        <button class="search-close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results" aria-live="polite"></div>
+      <div class="search-foot">↑ ↓ to move · Enter to open · / or ⌘K to search</div>
+    </div>
+  </div>
+</body>
+</html>
