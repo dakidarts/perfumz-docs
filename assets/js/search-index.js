@@ -13,8 +13,17 @@ window.DOCS_SEARCH = [
     "page": "Perfumz — Django storefront and commerce platform",
     "path": "index.html",
     "anchor": "hero-actions",
-    "description": "Install in minutes See the screens Pricing",
+    "description": "Install in minutes Watch the demo Open the live demo Pricing",
     "keywords": "perfumz django ecommerce template fragrance storefront source code commerce cms content studio license",
+    "featured": false
+  },
+  {
+    "title": "Watch it running",
+    "page": "Perfumz — Django storefront and commerce platform",
+    "path": "index.html",
+    "anchor": "demo",
+    "description": "The fastest way to understand the product is to watch it run. The tour covers the storefront, the customer account, the operations console and the Content Studio — the same build you install from this package. Open the live demo Buy on Codester Dakid Arts edit…",
+    "keywords": "perfumz django ecommerce template fragrance storefront source code commerce cms content studio license Watch it running",
     "featured": false
   },
   {

@@ -18,7 +18,7 @@
     copy.textContent = 'Creating, editing and deleting platform data is disabled for every account. Explore the live storefront, the operations console and the Content Studio.';
 
     var link = document.createElement('a');
-    link.href = purchaseUrl || 'https://www.codester.com/dakidarts/';
+    link.href = purchaseUrl || 'https://www.codester.com/items/promote/77700/perfumz-a-complete-perfume-e-commerce-platform';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = 'Get the full installation';
