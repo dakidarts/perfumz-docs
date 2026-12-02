@@ -558,6 +558,15 @@ window.DOCS_SEARCH = [
     "featured": false
   },
   {
+    "title": "Section catalogue",
+    "page": "Content Studio and themes",
+    "path": "operations/storefront.html",
+    "anchor": "section-catalogue",
+    "description": "Category Blocks Global Announcement marquee, page hero, inverted hero, marquee, trust row, newsletter, rich text, pull quote, CTA banner, custom HTML, search band, spacer Home Cinematic hero, signature spotlight, gallery rail, note library, journey grid, famil…",
+    "keywords": "content studio editor sections theme tokens navigation menus preview publish revisions rtl responsive Section catalogue",
+    "featured": false
+  },
+  {
     "title": "Theme and navigation",
     "page": "Content Studio and themes",
     "path": "operations/storefront.html",
